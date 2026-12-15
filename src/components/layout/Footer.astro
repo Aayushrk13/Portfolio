@@ -1,0 +1,25 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span></span>
+    <p class="footer-copy tabular">© {year}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 20px;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+  }
+  .footer-copy {
+    margin-left: auto;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+</style>

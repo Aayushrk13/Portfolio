@@ -1,0 +1,69 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+<div class="about-content">
+  <SectionHeading title="About me" />
+  <p class="body-text">
+    I’m a developer based in Kathmandu, working across mobile and web. I build
+    applications that are direct, dependable, and clear to use.
+  </p>
+  <p class="note small-text">Focus: Flutter apps, real-time systems, and full-stack web flows.</p>
+  <p class="body-text">
+    My work includes Flutter apps for managing live match data, real-time chat
+    systems, and booking flows with payment integration. I’m currently pursuing
+    a Bachelor of Information Management at the National College of Computer Studies.
+  </p>
+  <p class="note small-text">Learning: backend architecture and real-time systems.</p>
+
+  <div class="tools">
+    <p class="tools-title">Tools I reach for</p>
+    <dl class="tools-list">
+      <div>
+        <dt>Frontend</dt>
+        <dd>React, Flutter, TypeScript, JavaScript</dd>
+      </div>
+      <div>
+        <dt>Backend</dt>
+        <dd>Node.js, PostgreSQL, Redis</dd>
+      </div>
+      <div>
+        <dt>Tooling</dt>
+        <dd>Docker, Git, REST APIs</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="about-links">
+    <a class="link" href="https://github.com/Aayushrk13" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="link" href="https://linkedin.com/in/aayush-rajkarnikar-839399341" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</div>
+
+<style>
+  .about-content { display: flex; flex-direction: column; gap: 12px; }
+  .about-content h2 { margin-bottom: 4px; }
+  .note {
+    border-left: 2px solid var(--line);
+    padding-left: 12px;
+    max-width: 60ch;
+  }
+  .tools { margin-top: 12px; }
+  .tools-title { font-weight: 600; margin-bottom: 8px; }
+  .tools-list { display: flex; flex-direction: column; gap: 6px; }
+  .tools-list div {
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .tools-list dt { color: var(--text-muted); }
+  .tools-list dd { margin: 0; font-size: 0.9375rem; }
+  .about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 0;
+  }
+  @media (max-width: 420px) {
+    .tools-list div { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

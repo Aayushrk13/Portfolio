@@ -1,0 +1,194 @@
+---
+import Button from '../ui/Button.astro';
+---
+<section class="hero" aria-labelledby="hero-name">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-name" class="hero-name">Aayush Rajkarnikar</h1>
+        <p class="hero-intro">
+          Digital tools that make everyday work simpler.
+        </p>
+        <div class="hero-actions">
+          <Button href="/projects/" variant="primary">View projects</Button>
+          <Button href="/#contact" variant="outline">Get in touch</Button>
+          <Button href="/Aayush_Rajkarnikar_CV.pdf" variant="outline" download>Download CV</Button>
+        </div>
+      </div>
+
+      <div class="hero-avatar-column">
+        <figure class="avatar" tabindex="0" aria-label="Portrait of Aayush Rajkarnikar">
+          <img
+            src="/images/DSC08674.JPG"
+            alt="Portrait of Aayush Rajkarnikar"
+            width="480"
+            height="480"
+            loading="eager"
+            decoding="async"
+          />
+        </figure>
+        <p class="avatar-caption small-text">Kathmandu, Nepal · NPT (UTC+5:45)</p>
+      </div>
+    </div>
+
+    <div class="status-strip" aria-label="Current focus">
+      <div class="status-item">
+        <span class="status-label small-text">Building</span>
+        <span class="status-value">Mobile and full-stack web apps</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label small-text">Available</span>
+        <span class="status-value availability"><span class="status-dot" aria-hidden="true"></span>Open to opportunities</span>
+      </div>
+      <div class="status-item">
+        <span class="status-label small-text">Stack</span>
+        <span class="status-value">Flutter, React, TypeScript, Node</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: clamp(28px, 4vw, 48px); padding-bottom: clamp(28px, 4vw, 48px); }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter);
+    align-items: center;
+  }
+  .hero-copy { grid-column: 1 / span 8; }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    font-weight: 600;
+    font-variation-settings: 'wdth' 100, 'wght' 600;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    text-align: left;
+  }
+  .hero-intro {
+    max-width: 55ch;
+    margin-top: 16px;
+    font-family: var(--font-text);
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .hero-avatar-column {
+    grid-column: 9 / span 4;
+    justify-self: end;
+    width: 240px;
+  }
+  .avatar {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+  }
+  .avatar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--surface);
+    transform: translate(14px, 14px);
+  }
+  .avatar::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    transition: border-color 200ms var(--ease);
+  }
+  .avatar:hover::after,
+  .avatar:focus-visible::after {
+    border-color: var(--accent);
+  }
+  .avatar img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 18%;
+  }
+  .avatar-caption {
+    margin-top: 18px;
+    text-align: left;
+  }
+
+  .status-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: clamp(24px, 4vw, 40px);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .status-item {
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .status-item + .status-item {
+    border-left: 1px solid var(--line);
+  }
+  .status-label { color: var(--text-muted); }
+  .status-value {
+    color: var(--text);
+    font-family: var(--font-text);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: 0 0 auto;
+  }
+
+  @media (max-width: 1099px) {
+    .avatar,
+    .hero-avatar-column { width: 200px; height: auto; }
+    .avatar { height: 200px; }
+    .hero-copy { grid-column: 1 / span 8; }
+    .hero-avatar-column { grid-column: 9 / span 4; }
+  }
+  @media (max-width: 767px) {
+    .hero { padding-top: 24px; }
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-avatar-column {
+      grid-column: 1;
+      justify-self: start;
+      width: 120px;
+      order: -1;
+    }
+    .avatar { width: 120px; height: 120px; }
+    .avatar::before { transform: translate(8px, 8px); }
+    .avatar::after { inset: -6px; }
+    .avatar-caption { margin-top: 12px; text-align: left; }
+    .hero-copy { grid-column: 1; }
+    .hero-name { font-size: clamp(2.75rem, 12vw, 4rem); }
+    .hero-intro { font-size: 1.125rem; }
+    .status-strip { grid-template-columns: 1fr; }
+    .status-item { padding: 12px 0; }
+    .status-item + .status-item { border-left: 0; border-top: 1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .avatar::after { transition: none; }
+  }
+</style>

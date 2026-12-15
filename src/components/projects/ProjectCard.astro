@@ -1,0 +1,191 @@
+---
+interface Props {
+  title: string;
+  summary: string;
+  details?: string;
+  href: string;
+  stack: string[];
+  year: string;
+  outcome: string;
+  index: number;
+  live?: string;
+  defaultOpen?: boolean;
+}
+const {
+  title,
+  summary,
+  details,
+  href,
+  stack,
+  year,
+  outcome,
+  index,
+  live,
+  defaultOpen = false
+} = Astro.props;
+const panelId = `project-panel-${index}`;
+const titleId = `project-title-${index}`;
+---
+<article class:list={['project-row', defaultOpen && 'is-open']} data-project-row>
+  <button
+    class="project-trigger"
+    type="button"
+    aria-expanded={String(defaultOpen)}
+    aria-controls={panelId}
+    aria-labelledby={titleId}
+    data-project-trigger
+  >
+    <span class="row-marker" aria-hidden="true"></span>
+    <span class="row-title" id={titleId}>{title}</span>
+    <span class="row-year tabular">{year}</span>
+    <span class="row-outcome">{outcome}</span>
+  </button>
+
+  <div
+    class="project-panel"
+    id={panelId}
+    role="region"
+    aria-labelledby={titleId}
+    data-project-panel
+    style={defaultOpen ? 'height: auto;' : 'height: 0px;'}
+  >
+    <div class="panel-inner">
+      <p class="panel-text">{details ?? summary}</p>
+      <div class="panel-meta">
+        <p class="panel-stack small-text">{stack.join(', ')}.</p>
+        <div class="panel-actions">
+          <a class="link" href={href}>Read the case study</a>
+          {live && <a class="link" href={live} target="_blank" rel="noopener noreferrer">View live</a>}
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<script>
+  function initProjectRows() {
+    const rows = document.querySelectorAll<HTMLElement>('[data-project-row]');
+
+    rows.forEach((row) => {
+      const trigger = row.querySelector<HTMLButtonElement>('[data-project-trigger]');
+      const panel = row.querySelector<HTMLElement>('[data-project-panel]');
+      if (!trigger || !panel) return;
+
+      const setOpen = (open: boolean) => {
+        trigger.setAttribute('aria-expanded', String(open));
+        row.classList.toggle('is-open', open);
+        panel.style.height = open ? `${panel.scrollHeight}px` : '0px';
+      };
+
+      if (trigger.getAttribute('aria-expanded') === 'true') {
+        panel.style.height = `${panel.scrollHeight}px`;
+      }
+
+      trigger.addEventListener('click', () => {
+        const willOpen = trigger.getAttribute('aria-expanded') !== 'true';
+        rows.forEach((otherRow) => {
+          if (otherRow === row) return;
+          const otherTrigger = otherRow.querySelector<HTMLButtonElement>('[data-project-trigger]');
+          const otherPanel = otherRow.querySelector<HTMLElement>('[data-project-panel]');
+          if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+          otherRow.classList.remove('is-open');
+          if (otherPanel) otherPanel.style.height = '0px';
+        });
+        setOpen(willOpen);
+      });
+
+      const onResize = () => {
+        if (row.classList.contains('is-open')) panel.style.height = `${panel.scrollHeight}px`;
+      };
+      window.addEventListener('resize', onResize, { passive: true });
+    });
+  }
+
+  document.addEventListener('astro:page-load', initProjectRows);
+</script>
+
+<style>
+  .project-row { border-bottom: 1px solid var(--line); }
+  .project-trigger {
+    width: 100%;
+    min-height: 68px;
+    padding: 10px 0;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 5fr) minmax(70px, 1fr) minmax(0, 4fr);
+    gap: var(--gutter);
+    align-items: center;
+    text-align: left;
+  }
+  .row-marker {
+    width: 10px;
+    height: 10px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 150ms var(--ease);
+  }
+  .project-trigger:hover .row-marker,
+  .project-trigger:focus-visible .row-marker,
+  .project-row.is-open .row-marker {
+    opacity: 1;
+  }
+  .row-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+  .project-trigger:hover .row-title,
+  .project-trigger:focus-visible .row-title,
+  .project-row.is-open .row-title {
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 6px;
+  }
+  .row-year { color: var(--text-muted); font-size: 0.9375rem; }
+  .row-outcome { color: var(--text-muted); font-size: 0.9375rem; line-height: 1.5; }
+  .project-panel {
+    height: 0;
+    overflow: hidden;
+    transition: height 320ms var(--ease);
+  }
+  .panel-inner {
+    background: var(--surface);
+    border-radius: 2px;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 18px;
+    margin-bottom: 16px;
+    padding: 18px;
+  }
+  .panel-text {
+    color: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    max-width: 52ch;
+  }
+  .panel-meta {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+  .panel-stack { max-width: 52ch; }
+  .panel-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  @media (max-width: 767px) {
+    .project-trigger {
+      grid-template-columns: 14px minmax(0, 1fr) auto;
+      gap: 12px;
+      min-height: 64px;
+      padding: 10px 0;
+    }
+    .row-title { font-size: clamp(1.35rem, 8vw, 1.9rem); }
+    .row-outcome { grid-column: 2 / -1; }
+    .panel-inner { grid-template-columns: 1fr; padding: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-panel,
+    .row-marker { transition: none; }
+  }
+</style>

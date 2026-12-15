@@ -1,0 +1,30 @@
+---
+import About from './About.astro';
+import Experience from './Experience.astro';
+---
+<section class="section paired-section" id="about">
+  <div class="container paired-grid">
+    <div class="about-column">
+      <About />
+    </div>
+    <div class="experience-column">
+      <Experience />
+    </div>
+  </div>
+</section>
+
+<style>
+  .paired-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter);
+    align-items: start;
+  }
+  .about-column { grid-column: 1 / span 6; }
+  .experience-column { grid-column: 8 / span 5; }
+  @media (max-width: 1099px) {
+    .paired-grid { grid-template-columns: 1fr; gap: 32px; }
+    .about-column,
+    .experience-column { grid-column: 1; }
+  }
+</style>

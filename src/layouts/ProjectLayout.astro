@@ -1,0 +1,122 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ProjectMeta from '../components/projects/ProjectMeta.astro';
+import ProjectNav from '../components/projects/ProjectNav.astro';
+
+interface Props {
+  title: string;
+  summary: string;
+  stack: string[];
+  role?: string;
+  period?: string;
+  github?: string;
+  live?: string;
+  prev?: { slug: string; title: string };
+  next?: { slug: string; title: string };
+}
+
+const { title, summary, stack, role, period, github, live, prev, next } = Astro.props;
+---
+<BaseLayout title={`${title} — Aayush Rajkarnikar`} description={summary}>
+  <article>
+    <header class="project-hero">
+      <div class="container">
+        <a class="link back-link" href="/projects/">← All projects</a>
+        <h1>{title}.</h1>
+        <p class="project-summary">{summary}</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <ProjectMeta role={role} period={period} stack={stack} github={github} live={live} />
+    </div>
+
+    <div class="container project-body">
+      <div class="project-content">
+        <slot />
+      </div>
+      <ProjectNav prev={prev} next={next} />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .project-hero {
+    padding-top: clamp(36px, 5vw, 64px);
+    padding-bottom: 24px;
+  }
+  .back-link {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+  }
+  .project-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+  }
+  .project-summary {
+    max-width: 58ch;
+    margin-top: 16px;
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+  .project-body { padding-top: 40px; }
+  .project-content { max-width: 760px; }
+
+  .project-content :global(h2) {
+    margin-top: 36px;
+    margin-bottom: 10px;
+    font-family: var(--font-text);
+    font-size: clamp(1.25rem, 2vw, 1.625rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .project-content :global(h2:first-child) { margin-top: 0; }
+  .project-content :global(p) {
+    max-width: 68ch;
+    margin-bottom: 12px;
+    color: var(--text-muted);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  .project-content :global(ul) {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .project-content :global(li) {
+    position: relative;
+    padding-left: 22px;
+    color: var(--text-muted);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+  .project-content :global(li)::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+  }
+  .project-content :global(strong) { color: var(--text); font-weight: 600; }
+  .project-content :global(a) {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 4px;
+  }
+  .project-content :global(a:hover) {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
+  }
+  .project-content :global(code) {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    padding: 2px 5px;
+  }
+</style>

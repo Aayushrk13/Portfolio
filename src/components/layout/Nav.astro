@@ -1,0 +1,104 @@
+---
+interface Props {
+  currentPath: string;
+}
+const { currentPath } = Astro.props;
+const links = [
+  { href: '/projects/', label: 'Projects' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
+];
+const isActive = (label: string) => label === 'Projects' && currentPath.startsWith('/projects');
+---
+<nav class="site-nav" aria-label="Primary">
+  <a class="wordmark" href="/">
+    <img
+      class="nav-avatar"
+      src="/images/DSC08674.JPG"
+      alt="Portrait of Aayush Rajkarnikar"
+      width="64"
+      height="64"
+      loading="eager"
+      decoding="async"
+    />
+    <span>Aayush Rajkarnikar</span>
+  </a>
+
+  <ul class="nav-links">
+    {links.map((link) => (
+      <li>
+        <a href={link.href} class:list={['nav-link', isActive(link.label) && 'is-active']}>
+          {link.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .site-nav {
+    width: min(100% - (var(--page-pad) * 2), var(--max-width));
+    margin-inline: auto;
+    padding-block: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .nav-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 18%;
+    border: 1px solid var(--line);
+  }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text-muted);
+    font-family: var(--font-text);
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 6px;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 150ms var(--ease);
+  }
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--text);
+  }
+  .nav-link:hover::after,
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+  @media (max-width: 640px) {
+    .site-nav { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .nav-links { gap: 18px; }
+  }
+</style>

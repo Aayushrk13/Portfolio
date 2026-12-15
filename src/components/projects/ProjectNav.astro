@@ -1,0 +1,34 @@
+---
+interface Props {
+  prev?: { slug: string; title: string };
+  next?: { slug: string; title: string };
+}
+const { prev, next } = Astro.props;
+---
+<nav class="project-nav" aria-label="More work">
+  <div class="nav-row">
+    {prev ? (
+      <a class="link" href={`/projects/${prev.slug}/`}>← {prev.title}</a>
+    ) : <span></span>}
+    {next && <a class="link" href={`/projects/${next.slug}/`}>{next.title} →</a>}
+  </div>
+  <a class="link all-work" href="/projects/">All projects</a>
+</nav>
+
+<style>
+  .project-nav {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .all-work {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--text-muted);
+  }
+</style>

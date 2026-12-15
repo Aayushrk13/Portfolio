@@ -1,0 +1,45 @@
+---
+interface Props {
+  role?: string;
+  period?: string;
+  stack: string[];
+  github?: string;
+  live?: string;
+}
+const { role, period, stack, github, live } = Astro.props;
+---
+<aside class="project-meta small-text">
+  {role && <p><span>Role</span>{role}</p>}
+  {period && <p><span>Period</span><span class="tabular">{period}</span></p>}
+  <p><span>Stack</span>{stack.join(', ')}</p>
+  {(github || live) && (
+    <p>
+      <span>Links</span>
+      {github && <a class="link" href={github} target="_blank" rel="noopener noreferrer">Code</a>}
+      {live && <a class="link" href={live} target="_blank" rel="noopener noreferrer">Live site</a>}
+    </p>
+  )}
+</aside>
+
+<style>
+  .project-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    padding-block: 20px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .project-meta p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .project-meta p > span:first-child {
+    color: var(--text);
+  }
+  .project-meta a { margin-right: 16px; }
+  @media (max-width: 767px) {
+    .project-meta { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+import Nav from './Nav.astro';
+interface Props {
+  currentPath: string;
+}
+const { currentPath } = Astro.props;
+---
+<header class="site-header">
+  <Nav currentPath={currentPath} />
+</header>
+
+<style>
+  .site-header {
+    position: static;
+  }
+</style>

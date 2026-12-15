@@ -1,0 +1,51 @@
+---
+interface Props {
+  href: string;
+  variant?: 'primary' | 'outline';
+  class?: string;
+  external?: boolean;
+  download?: boolean | string;
+}
+const { href, variant = 'primary', class: className = '', external = false, download } = Astro.props;
+---
+<a
+  href={href}
+  class:list={['button', variant === 'primary' ? 'button-primary' : 'button-outline', className]}
+  rel={external ? 'noopener noreferrer' : undefined}
+  target={external ? '_blank' : undefined}
+  download={download}
+>
+  <slot />
+</a>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 2px;
+    font-family: var(--font-text);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: background 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .button-primary {
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    color: var(--ground);
+  }
+  .button-primary:hover {
+    background: var(--ground);
+    color: var(--accent);
+  }
+  .button-outline {
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+  .button-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>

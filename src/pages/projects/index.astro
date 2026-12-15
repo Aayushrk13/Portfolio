@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/projects/ProjectCard.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const outcomes: Record<string, string> = {
+  'futsal-fc': 'Records scores, events, and league stats in one app.',
+  talkdemy: 'Delivers real-time messages with Redis pub/sub.',
+  'bus-ticket-booking': 'Books seats and takes secure Khalti payments.'
+};
+---
+<BaseLayout title="Projects — Aayush Rajkarnikar" description="Projects and case studies by Aayush Rajkarnikar.">
+  <section class="page-intro">
+    <div class="container">
+      <h1 class="page-title">Projects</h1>
+      <p class="page-summary">Apps and systems I have built, with notes on what I worked on and how they work.</p>
+    </div>
+  </section>
+
+  <section class="section projects-section">
+    <div class="container project-index">
+      {projects.map((project, index) => (
+        <ProjectCard
+          title={project.data.title}
+          summary={project.data.summary}
+          details={project.data.details}
+          href={`/projects/${project.slug}/`}
+          stack={project.data.stack}
+          year={project.data.period?.slice(-4) ?? ''}
+          outcome={outcomes[project.slug] ?? project.data.summary}
+          index={index + 1}
+          live={project.data.live}
+          defaultOpen={index === 0}
+        />
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-intro { padding-top: clamp(36px, 5vw, 64px); }
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+  }
+  .page-summary {
+    max-width: 50ch;
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+  .projects-section { padding-top: 36px; border-top: 0; }
+  .project-index { border-top: 1px solid var(--line); }
+</style>

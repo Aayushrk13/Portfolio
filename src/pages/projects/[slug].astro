@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      prev: index > 0 ? { slug: projects[index - 1].slug, title: projects[index - 1].data.title } : undefined,
+      next: index < projects.length - 1 ? { slug: projects[index + 1].slug, title: projects[index + 1].data.title } : undefined,
+    },
+  }));
+}
+
+const { project, prev, next } = Astro.props;
+const { Content } = await project.render();
+---
+<ProjectLayout
+  title={project.data.title}
+  summary={project.data.summary}
+  stack={project.data.stack}
+  role={project.data.role}
+  period={project.data.period}
+  github={project.data.github}
+  live={project.data.live}
+  prev={prev}
+  next={next}
+>
+  <Content />
+</ProjectLayout>

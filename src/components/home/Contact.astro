@@ -1,0 +1,160 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-main">
+      <SectionHeading title="Say hello" />
+      <button class="email-link" type="button" data-email-button aria-label="Copy email">
+        <span data-email-text>rajkarnikaraayush@gmail.com</span>
+      </button>
+      <p class="copy-hint small-text" data-copy-hint aria-live="polite"></p>
+      <p class="contact-phone small-text">
+        <span>Phone</span>
+        <a class="link" href="tel:+9779841379888">+977 9841379888</a>
+      </p>
+    </div>
+    <ul class="contact-links">
+      <li><a class="link" href="https://github.com/Aayushrk13" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><a class="link" href="https://linkedin.com/in/aayush-rajkarnikar-839399341" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a class="link" href="/Aayush_Rajkarnikar_CV.pdf" download>Resume</a></li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  function initEmailCopy() {
+    const button = document.querySelector<HTMLButtonElement>('[data-email-button]');
+    const text = document.querySelector<HTMLElement>('[data-email-text]');
+    const hint = document.querySelector<HTMLElement>('[data-copy-hint]');
+    if (!button || !text) return;
+
+    const email = 'rajkarnikaraayush@gmail.com';
+    let timer = 0;
+    let longPress = 0;
+
+    const copyEmail = async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        text.textContent = 'Copied';
+        if (hint) hint.textContent = '';
+      } catch {
+        text.textContent = email;
+        if (hint) hint.textContent = `Copy failed. Select and copy ${email}.`;
+      }
+
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        text.textContent = email;
+        if (hint) hint.textContent = '';
+      }, 1500);
+    };
+
+    button.addEventListener('click', copyEmail);
+    button.addEventListener('auxclick', () => {
+      window.location.href = `mailto:${email}`;
+    });
+    button.addEventListener('contextmenu', (event) => event.preventDefault());
+
+    button.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'touch') return;
+      longPress = window.setTimeout(() => {
+        window.location.href = `mailto:${email}`;
+      }, 600);
+    });
+    button.addEventListener('pointerup', () => window.clearTimeout(longPress));
+    button.addEventListener('pointercancel', () => window.clearTimeout(longPress));
+    button.addEventListener('pointerleave', () => window.clearTimeout(longPress));
+  }
+
+  document.addEventListener('astro:page-load', initEmailCopy);
+</script>
+
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter);
+    align-items: start;
+  }
+  .contact-main { grid-column: 1 / span 7; }
+  .contact-links {
+    grid-column: 9 / span 4;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 24px;
+  }
+  .contact-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1.0625rem;
+    text-decoration: none;
+  }
+  .contact-links a:hover,
+  .contact-links a:focus-visible {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 4px;
+  }
+
+  .email-link {
+    position: relative;
+    display: inline-block;
+    margin-top: 18px;
+    padding-bottom: 4px;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-align: left;
+    overflow-wrap: anywhere;
+    transition: color 260ms var(--ease);
+  }
+  .email-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 260ms var(--ease);
+  }
+  .email-link:hover {
+    color: var(--accent);
+  }
+  .email-link:hover::after,
+  .email-link:focus-visible::after {
+    transform: scaleX(1);
+  }
+  .copy-hint { min-height: 16px; margin-top: 8px; }
+  .contact-phone {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 0;
+  }
+  .contact-phone span { color: var(--text-muted); }
+  .contact-phone a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1.0625rem;
+  }
+
+  @media (max-width: 767px) {
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-main,
+    .contact-links { grid-column: 1; }
+    .contact-links { padding-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .email-link,
+    .email-link::after { transition: none; }
+  }
+</style>

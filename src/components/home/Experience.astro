@@ -1,0 +1,49 @@
+---
+import SectionHeading from '../ui/SectionHeading.astro';
+
+const experience = [
+  {
+    role: 'Flutter Developer Intern',
+    company: 'KTMBEES',
+    location: 'UN Park, Lalitpur',
+    period: 'Jul 2026 – Oct 2026',
+    description:
+      'Delivered a cross-platform futsal league solution covering live match events, score tracking, and consistent team, player, and standings data across the league workflow.'
+  }
+];
+---
+<div class="experience-content">
+  <SectionHeading title="Experience" />
+  <ol class="timeline">
+    {experience.map((item) => (
+      <li class="timeline-item">
+        <div class="timeline-marker" aria-hidden="true"></div>
+        <p class="entry-title">{item.role} · {item.company}</p>
+        <p class="entry-meta tabular">{item.period} · {item.location}</p>
+        <p class="entry-description small-text">{item.description}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .experience-content { display: flex; flex-direction: column; gap: 16px; }
+  .timeline {
+    border-left: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .timeline-item { position: relative; padding-left: 24px; }
+  .timeline-marker {
+    position: absolute;
+    left: -4px;
+    top: 8px;
+    width: 7px;
+    height: 7px;
+    background: var(--text-muted);
+  }
+  .entry-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+  .entry-meta { color: var(--text-muted); font-size: 0.9375rem; margin-block: 3px 6px; }
+  .entry-description { max-width: 60ch; }
+</style>
