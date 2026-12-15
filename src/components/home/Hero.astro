@@ -91,20 +91,14 @@ import Button from '../ui/Button.astro';
     height: 240px;
     border-radius: 50%;
   }
-  .avatar::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: var(--surface);
-    transform: translate(14px, 14px);
-  }
   .avatar::after {
     content: '';
     position: absolute;
-    inset: -8px;
+    z-index: 2;
+    inset: 0;
     border: 1px solid var(--line);
     border-radius: 50%;
+    pointer-events: none;
     transition: border-color 200ms var(--ease);
   }
   .avatar:hover::after,
@@ -118,7 +112,7 @@ import Button from '../ui/Button.astro';
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    object-position: center 18%;
+    object-position: center 30%;
   }
   .avatar-caption {
     margin-top: 18px;
