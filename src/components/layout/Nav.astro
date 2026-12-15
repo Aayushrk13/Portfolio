@@ -4,9 +4,9 @@ interface Props {
 }
 const { currentPath } = Astro.props;
 const links = [
-  { href: '/projects/', label: 'Projects' },
-  { href: '/#about', label: 'About' },
-  { href: '/#contact', label: 'Contact' },
+  { href: `${import.meta.env.BASE_URL}/projects/`, label: 'Projects' },
+  { href: `${import.meta.env.BASE_URL}/#about`, label: 'About' },
+  { href: `${import.meta.env.BASE_URL}/#contact`, label: 'Contact' },
 ];
 const isActive = (label: string) => label === 'Projects' && currentPath.startsWith('/projects');
 ---
