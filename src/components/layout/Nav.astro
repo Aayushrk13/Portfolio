@@ -11,7 +11,7 @@ const links = [
 const isActive = (label: string) => label === 'Projects' && currentPath.startsWith('/projects');
 ---
 <nav class="site-nav" aria-label="Primary">
-  <a class="wordmark" href={`/${import.meta.env.BASE_URL}/`}>
+  <a class="wordmark" href={`${import.meta.env.BASE_URL}/`}>
     <img
       class="nav-avatar"
       src={`${import.meta.env.BASE_URL}/images/DSC08674.jpg`}

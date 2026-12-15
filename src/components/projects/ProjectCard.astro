@@ -54,7 +54,7 @@ const titleId = `project-title-${index}`;
       <div class="panel-meta">
         <p class="panel-stack small-text">{stack.join(', ')}.</p>
         <div class="panel-actions">
-          <a class="link" href={href}>Read the case study</a>
+          <a class="link" href={`${import.meta.env.BASE_URL}/${href}`}>Read the case study</a>
           {live && <a class="link" href={live} target="_blank" rel="noopener noreferrer">View live</a>}
         </div>
       </div>
