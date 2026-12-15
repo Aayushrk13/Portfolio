@@ -11,8 +11,8 @@ import Button from '../ui/Button.astro';
         </p>
         <div class="hero-actions">
           <Button href={`${import.meta.env.BASE_URL}/projects/`} variant="primary">View projects</Button>
-          <Button href="/#contact" variant="outline">Get in touch</Button>
-          <Button href="/Aayush_Rajkarnikar_CV.pdf" variant="outline" download="Aayush_Rajkarnikar_CV.pdf">Download CV</Button>
+          <Button href={`${import.meta.env.BASE_URL}/#contact`} variant="outline">Get in touch</Button>
+          <Button href={`${import.meta.env.BASE_URL}/Aayush_Rajkarnikar_CV.pdf`} variant="outline" download="Aayush_Rajkarnikar_CV.pdf">Download CV</Button>
         </div>
       </div>
 

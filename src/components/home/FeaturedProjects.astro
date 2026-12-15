@@ -17,7 +17,7 @@ const outcomes: Record<string, string> = {
   <div class="container">
     <div class="section-top">
       <SectionHeading title="Projects" />
-      <a class="link all-link" href="/projects/">All projects</a>
+      <a class="link all-link" href={`${import.meta.env.BASE_URL}/projects/`}>All projects</a>
     </div>
     <div class="project-index">
       {projects.map((project, index) => (
