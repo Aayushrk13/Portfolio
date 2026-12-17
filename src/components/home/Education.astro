@@ -1,1 +1,67 @@
-<!-- Education is included in the About prose in this design. -->
+<section class="section" id="education">
+  <div class="container">
+    <p class="kicker">records</p>
+    <h2 class="section-heading">Education</h2>
+
+    <div class="edu-list">
+      <div class="edu-row">
+        <div class="edu-left">
+          <p class="edu-time">2023 — present</p>
+          <p class="edu-org">NCCS, Paknajol</p>
+        </div>
+        <div class="edu-right">
+          <p class="edu-title">Bachelor of Information Management</p>
+          <p class="edu-note muted">Building projects alongside studies; Flutter internship at KTMBEES.</p>
+        </div>
+      </div>
+      <div class="edu-row">
+        <div class="edu-left">
+          <p class="edu-time">2021 — 2023</p>
+          <p class="edu-org">NCCS, Paknajol</p>
+        </div>
+        <div class="edu-right">
+          <p class="edu-title">Higher Secondary Education</p>
+          <p class="edu-note muted">Completed.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-rule" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+  .edu-list {
+    margin-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .edu-row {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: clamp(18px, 3vw, 34px);
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .edu-time {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--text);
+  }
+  .edu-org {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .edu-title {
+    font-size: 15px;
+    font-weight: 650;
+  }
+  .edu-note {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  @media (max-width: 860px) {
+    .edu-row { grid-template-columns: 1fr; }
+  }
+</style>

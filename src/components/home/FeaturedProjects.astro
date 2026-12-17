@@ -1,51 +1,100 @@
 ---
 import { getCollection } from 'astro:content';
-import SectionHeading from '../ui/SectionHeading.astro';
-import ProjectCard from '../projects/ProjectCard.astro';
 
 const projects = (await getCollection('projects'))
   .filter((project) => project.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
-
-const outcomes: Record<string, string> = {
-  'futsal-fc': 'Records scores, events, and league stats in one app.',
-  talkdemy: 'Delivers real-time messages with Redis pub/sub.',
-  'bus-ticket-booking': 'Books seats and takes secure Khalti payments.'
-};
 ---
 <section class="section" id="projects">
   <div class="container">
-    <div class="section-top">
-      <SectionHeading title="Projects" />
-      <a class="link all-link" href={`${import.meta.env.BASE_URL}/projects/`}>All projects</a>
-    </div>
-    <div class="project-index">
-      {projects.map((project, index) => (
-        <ProjectCard
-          title={project.data.title}
-          summary={project.data.summary}
-          details={project.data.details}
-          href={`/projects/${project.slug}/`}
-          stack={project.data.stack}
-          year={project.data.period?.slice(-4) ?? ''}
-          outcome={outcomes[project.slug] ?? project.data.summary}
-          index={index + 1}
-          live={project.data.live}
-          defaultOpen={index === 0}
-        />
+    <p class="kicker">index</p>
+    <h2 class="section-heading">Selected work</h2>
+
+    <div class="grid">
+      {projects.map((project, idx) => (
+        <article class="card">
+          <div class="card-top">
+            <p class="card-id">0{idx + 1}</p>
+            <p class="card-year">{project.data.period ?? ''}</p>
+          </div>
+          <h3 class="card-title">{project.data.title}</h3>
+          {project.data.details && <p class="card-desc">{project.data.details}</p>}
+          <div class="tags">
+            {project.data.stack.slice(0, 6).map((t) => <span>{t}</span>)}
+          </div>
+          <div class="card-actions">
+            <a class="link" href={`/projects/${project.slug}/`}>read_case_study()</a>
+          </div>
+        </article>
       ))}
     </div>
+
+    <div class="section-rule" aria-hidden="true"></div>
   </div>
 </section>
 
 <style>
-  .section-top {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 24px;
-    margin-bottom: 20px;
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 10px;
   }
-  .all-link { font-size: 0.9375rem; color: var(--text-muted); }
-  .project-index { border-top: 1px solid var(--line); }
+  .card {
+    grid-column: span 4;
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(36, 39, 44, 0.75), rgba(32, 35, 39, 0.65));
+    border-radius: 12px;
+    padding: 16px;
+    min-height: 240px;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+  .card-title {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .card-desc {
+    margin-top: 10px;
+    color: var(--muted);
+    line-height: 1.75;
+    font-size: 13px;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .tags span {
+    font-size: 12px;
+    color: var(--text);
+    border: 1px solid var(--line);
+    background: rgba(27, 29, 32, 0.35);
+    padding: 4px 8px;
+    border-radius: 999px;
+  }
+  .card-actions {
+    margin-top: auto;
+    padding-top: 16px;
+  }
+  .card-actions a {
+    font-size: 12px;
+  }
+  @media (max-width: 980px) {
+    .card { grid-column: span 6; }
+  }
+  @media (max-width: 640px) {
+    .card { grid-column: span 12; }
+  }
 </style>

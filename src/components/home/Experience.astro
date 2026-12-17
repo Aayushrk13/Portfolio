@@ -1,49 +1,90 @@
 ---
-import SectionHeading from '../ui/SectionHeading.astro';
-
-const experience = [
-  {
-    role: 'Flutter Developer Intern',
-    company: 'KTMBEES',
-    location: 'UN Park, Lalitpur',
-    period: 'Jul 2026 – Oct 2026',
-    description:
-      'Delivered a cross-platform futsal league solution covering live match events, score tracking, and consistent team, player, and standings data across the league workflow.'
-  }
-];
 ---
-<div class="experience-content">
-  <SectionHeading title="Experience" />
-  <ol class="timeline">
-    {experience.map((item) => (
-      <li class="timeline-item">
-        <div class="timeline-marker" aria-hidden="true"></div>
-        <p class="entry-title">{item.role} · {item.company}</p>
-        <p class="entry-meta tabular">{item.period} · {item.location}</p>
-        <p class="entry-description small-text">{item.description}</p>
-      </li>
-    ))}
-  </ol>
-</div>
+<section class="section" id="experience">
+  <div class="container">
+    <p class="kicker">logbook</p>
+    <h2 class="section-heading">Experience</h2>
+
+    <div class="exp">
+      <div class="exp-left">
+        <p class="exp-time">2026-07 → 2026-10</p>
+        <p class="exp-place">KTMBEES • Lalitpur</p>
+        <div class="chip-row" aria-hidden="true">
+          <span class="chip">flutter</span>
+          <span class="chip">realtime</span>
+          <span class="chip">data</span>
+        </div>
+      </div>
+      <div class="exp-right">
+        <p class="exp-title">Flutter Developer Intern</p>
+        <p class="exp-desc">Built a league ops app focused on fast match recording and clean retrieval of teams, players, and stats.</p>
+        <ul class="exp-list">
+          <li><span class="bullet" aria-hidden="true">></span> Implemented real-time event capture (goals/actions/score) to reduce manual tracking.</li>
+          <li><span class="bullet" aria-hidden="true">></span> Structured models for matches/players/teams so stats and history stay consistent.</li>
+          <li><span class="bullet" aria-hidden="true">></span> Delivered workflows for match management and league tracking end-to-end.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-rule" aria-hidden="true"></div>
+  </div>
+</section>
 
 <style>
-  .experience-content { display: flex; flex-direction: column; gap: 16px; }
-  .timeline {
-    border-left: 1px solid var(--line);
+  .exp {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: clamp(18px, 3vw, 34px);
+    padding: 18px 0 6px;
+  }
+  .exp-time {
+    font-size: 12px;
+    color: var(--text);
+    letter-spacing: 0.08em;
+  }
+  .exp-place {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .chip-row {
     display: flex;
-    flex-direction: column;
-    gap: 18px;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
   }
-  .timeline-item { position: relative; padding-left: 24px; }
-  .timeline-marker {
-    position: absolute;
-    left: -4px;
-    top: 8px;
-    width: 7px;
-    height: 7px;
-    background: var(--text-muted);
+  .chip {
+    font-size: 12px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    background: rgba(36, 39, 44, 0.55);
+    padding: 4px 8px;
+    border-radius: 999px;
   }
-  .entry-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
-  .entry-meta { color: var(--text-muted); font-size: 0.9375rem; margin-block: 3px 6px; }
-  .entry-description { max-width: 60ch; }
+  .exp-title {
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+  }
+  .exp-desc {
+    margin-top: 8px;
+    color: var(--muted);
+    max-width: 70ch;
+  }
+  .exp-list {
+    margin-top: 14px;
+    display: grid;
+    gap: 10px;
+    color: var(--text);
+  }
+  .exp-list li {
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+  .bullet { color: var(--accent); }
+  @media (max-width: 860px) {
+    .exp { grid-template-columns: 1fr; }
+  }
 </style>
