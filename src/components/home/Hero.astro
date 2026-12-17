@@ -12,7 +12,7 @@
           <span class="prompt" aria-hidden="true">$</span>
           <a class="cmd" href="mailto:rajkarnikaraayush@gmail.com">contact --email</a>
           <span class="sep" aria-hidden="true">/</span>
-          <a class="cmd" href={`${import.meta.env.BASE_URL}projects/`}>view --projects</a>
+          <a class="cmd" href={`${import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`}projects/`}>view --projects</a>
         </div>
 
         <div class="meta">
